@@ -1,0 +1,6 @@
+torch>=2.0.0
+torchaudio
+gradio>=4.0
+numpy
+soundfile
+librosa
