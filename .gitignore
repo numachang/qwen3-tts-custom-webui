@@ -6,3 +6,9 @@ __pycache__/
 *.flac
 .env
 separated/
+datasets/*/raw/
+datasets/*/processed/
+models/*/*.pt
+models/*/*.bin
+models/*/*.safetensors
+output/

@@ -4,3 +4,5 @@ gradio>=4.0
 numpy
 soundfile
 librosa
+sox
+jinja2>=3.1.5

@@ -1,4 +1,6 @@
 @echo off
 chcp 65001 >nul
-python webui_ja.py
-pause
+:loop
+python webui.py
+echo Exit code: %errorlevel%
+if %errorlevel% equ 42 goto loop

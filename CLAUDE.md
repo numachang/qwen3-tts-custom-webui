@@ -16,7 +16,13 @@ This is a custom WebUI for [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS), ext
 ```
 qwen3-tts-custom-webui/
 ├── Qwen3-TTS/          # git submodule (upstream, DO NOT modify)
-├── webui_ja.py          # Japanese WebUI
+├── datasets/            # Training audio per speaker (git-ignored contents)
+│   └── <speaker_name>/
+│       ├── raw/         # Original audio files
+│       └── processed/   # Preprocessed audio
+├── models/              # Trained voice models per speaker (git-ignored binaries)
+│   └── <speaker_name>/
+├── webui.py             # WebUI (multilingual: ja/en)
 ├── run_webui.bat        # Launch script
 ├── requirements.txt
 ├── README.md            # English (primary)
@@ -32,7 +38,7 @@ qwen3-tts-custom-webui/
 - **README / docs:** Write in English. Maintain a separate Japanese version (`*_ja.md`) and link from the English version.
 - **GitHub Issues:** Write in English first, followed by Japanese translation in the same issue body.
 - **Commit messages:** English.
-- **UI labels:** Localized per language version of the WebUI (e.g., Japanese in `webui_ja.py`).
+- **UI labels:** Managed via `TRANSLATIONS` dict in `webui.py`. Add new languages there.
 
 ### Git
 
@@ -43,8 +49,7 @@ qwen3-tts-custom-webui/
 ### Code Style
 
 - Keep the WebUI code simple and flat — avoid unnecessary abstractions.
-- Each language variant of the WebUI is a standalone file (e.g., `webui_ja.py`, `webui_en.py`).
-- Shared logic should be extracted to a common module only when used by 3+ files.
+- The WebUI is a single file (`webui.py`) with built-in i18n via `TRANSLATIONS` dict.
 
 ## Key Commands
 
@@ -52,7 +57,7 @@ qwen3-tts-custom-webui/
 # Launch WebUI
 .\run_webui.bat
 # or
-python webui_ja.py
+python webui.py
 
 # Install Qwen3-TTS from submodule
 pip install -e Qwen3-TTS
