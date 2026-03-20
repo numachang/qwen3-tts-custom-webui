@@ -1,6 +1,8 @@
 # Qwen3-TTS カスタムWebUI
 
-Qwen3-TTSを使った音声クローンの日本語WebUI。
+**[English README](README.md)**
+
+[Qwen3-TTS公式デモ](https://github.com/QwenLM/Qwen3-TTS)を拡張した、多言語UI対応のカスタムWebUI。
 
 ## 動作環境
 
